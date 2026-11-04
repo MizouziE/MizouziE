@@ -1,0 +1,2 @@
+# Empty rules because I run zizmor on multiple projects so my local aliases refer to the individual project rule set
+rules: {}

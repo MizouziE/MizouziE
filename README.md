@@ -1,13 +1,79 @@
-<div align="center">
-    
-![Sam Anglin's Github Stats](https://grs-mizouzie.vercel.app/api?username=MizouziE&show_icons=true&count_private=true&theme=transparent&hide_border=true&show=reviews,prs_merged)
+<h1 align="center">Sam Anglin</h1>
 
-</div>
+<p align="center">Back-end leaning full stack dev</p>
 
 <p align="center">
-    <a href="https://laravel.com/" target="_blank"> <img src="https://img.icons8.com/fluency/48/000000/laravel.png"/> </a> 
-    <a href="https://www.php.net/" target="_blank"> <img src="https://img.icons8.com/offices/40/000000/php-logo.png"/> </a> 
-    <a href="https://www.go.dev/" target="_blank"> <img src="https://img.icons8.com/color/40/golang.png"/> </a> 
-    <a href="https://www.docker.com/" target="_blank"> <img src="https://img.icons8.com/color/48/000000/docker.png"/> </a> 
-    <a href="https://www.mysql.com/" target="_blank"> <img src="https://img.icons8.com/color/48/000000/mysql-logo.png"/> </a> 
+    <a href="https://www.mizouzie.dev"><img src="https://img.shields.io/badge/blog-mizouzie.dev-18181b?style=flat-square" alt="mizouzie.dev" /></a>
+    <a href="https://www.linkedin.com/in/sam-anglin"><img src="https://img.shields.io/badge/linkedin-sam--anglin-18181b?style=flat-square" alt="LinkedIn" /></a>
+    <a href="https://twitter.com/mizouzie"><img src="https://img.shields.io/badge/twitter-@mizouzie-18181b?style=flat-square" alt="Twitter" /></a>
+</p>
+
+<p align="center">
+    <picture>
+        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=laravel,bash,docker,redis,php,githubactions,git,linux,vscode&theme=light" />
+        <img src="https://skillicons.dev/icons?i=laravel,bash,docker,redis,php,githubactions,git,linux,vscode&theme=dark" alt="Laravel, Bash, Docker, Redis, PHP, GitHub Actions, Git, Linux, VS Code" />
+    </picture>
+</p>
+
+<br />
+
+Laravel by day at [Fusions](https://github.com/fusionspim) and _mostly_ PHP by night as well, London born and now based in Cluj-Napoca.
+
+With agents writing more and more of the code, I've ended up leaning hard on static analysis and tests as the guard rails, so most of my evenings go on other people's repos trying to make those tools a bit sharper. Some of it even gets merged.
+
+<p align="center">
+    <a href="https://phpstan.org"><img src="https://img.shields.io/badge/static_analysis-PHPStan-18181b?style=flat-square" alt="Static analysis, PHPStan" /></a>
+    <a href="https://getrector.com"><img src="https://img.shields.io/badge/refactoring-Rector-18181b?style=flat-square" alt="Refactoring, Rector" /></a>
+    <a href="https://cs.symfony.com"><img src="https://img.shields.io/badge/code_style-PHP_CS_Fixer-18181b?style=flat-square" alt="Code style, PHP CS Fixer" /></a>
+    <br />
+    <a href="https://phpunit.de"><img src="https://img.shields.io/badge/testing-PHPUnit-18181b?style=flat-square" alt="Testing, PHPUnit" /></a>
+    <a href="https://github.com/paratestphp/paratest"><img src="https://img.shields.io/badge/parallel_testing-Paratest-18181b?style=flat-square" alt="Parallel testing, Paratest" /></a>
+    <a href="https://laravel.com/docs/dusk"><img src="https://img.shields.io/badge/browser_testing-Dusk-18181b?style=flat-square" alt="Browser testing, Dusk" /></a>
+    <br />
+    <a href="https://laravel.com/docs/eloquent"><img src="https://img.shields.io/badge/ORM-Eloquent-18181b?style=flat-square" alt="ORM, Eloquent" /></a>
+    <a href="https://cloud.laravel.com"><img src="https://img.shields.io/badge/hosting-Laravel_Cloud-18181b?style=flat-square" alt="Hosting, Laravel Cloud" /></a>
+    <a href="https://nightwatch.laravel.com"><img src="https://img.shields.io/badge/monitoring-Nightwatch-18181b?style=flat-square" alt="Monitoring, Nightwatch" /></a>
+    <a href="https://github.com/laravel/boost"><img src="https://img.shields.io/badge/agent_tooling-Laravel_Boost_%2B_MCP-18181b?style=flat-square" alt="Agent tooling, Laravel Boost and MCP" /></a>
+    <br />
+    <a href="https://www.gnu.org/software/bash/"><img src="https://img.shields.io/badge/scripting-Bash-18181b?style=flat-square" alt="Scripting, Bash" /></a>
+    <a href="https://github.com/features/actions"><img src="https://img.shields.io/badge/CI-GitHub_Actions-18181b?style=flat-square" alt="CI, GitHub Actions" /></a>
+    <a href="https://docs.github.com/en/code-security/dependabot"><img src="https://img.shields.io/badge/dependencies-Dependabot-18181b?style=flat-square" alt="Dependencies, Dependabot" /></a>
+</p>
+
+### Where my PRs have landed
+
+- **Static analysis and refactoring**, in [larastan](https://github.com/larastan/larastan/pulls?q=is%3Apr+author%3AMizouziE+is%3Amerged), [phpstan-src](https://github.com/phpstan/phpstan-src/pulls?q=is%3Apr+author%3AMizouziE+is%3Amerged), [rector-laravel](https://github.com/driftingly/rector-laravel/pulls?q=is%3Apr+author%3AMizouziE+is%3Amerged), [rector-phpunit](https://github.com/rectorphp/rector-phpunit/pulls?q=is%3Apr+author%3AMizouziE+is%3Amerged) and [dead-code-detector](https://github.com/shipmonk-rnd/dead-code-detector/pulls?q=is%3Apr+author%3AMizouziE+is%3Amerged)
+- **Testing**, in [paratest](https://github.com/paratestphp/paratest/pulls?q=is%3Apr+author%3AMizouziE+is%3Amerged) and [laravel-dom-assertions](https://github.com/sinnbeck/laravel-dom-assertions/pulls?q=is%3Apr+author%3AMizouziE+is%3Amerged), which I've more or less moved into
+- **Laravel itself**, in [framework](https://github.com/laravel/framework/pulls?q=is%3Apr+author%3AMizouziE+is%3Amerged), [boost](https://github.com/laravel/boost/pulls?q=is%3Apr+author%3AMizouziE+is%3Amerged) and [dusk](https://github.com/laravel/dusk/pulls?q=is%3Apr+author%3AMizouziE+is%3Amerged)
+- **Odds and ends**, in [Carbon](https://github.com/CarbonPHP/carbon/pulls?q=is%3Apr+author%3AMizouziE+is%3Amerged) and [laravel-scalpel](https://github.com/hryagstn/laravel-scalpel/pulls?q=is%3Apr+author%3AMizouziE+is%3Amerged)
+
+The ones that didn't make it are [in this article](https://www.mizouzie.dev/articles/why-do-my-pull-requests-all-get-rejected/).
+
+### Latest articles
+
+<!-- BLOG-POST-LIST:START -->
+- [Starting is one thing, STOPPING is another](https://www.mizouzie.dev/articles/know-when-to-stop/) <sub>Apr 2022</sub>
+- [Why I'm glad I used QuickAdminPanel today](https://www.mizouzie.dev/articles/quickadminpanel/) <sub>Apr 2022</sub>
+- [How I just customised my featured link thumbnail](https://www.mizouzie.dev/articles/customised-featured-link-thumbnail/) <sub>Apr 2022</sub>
+<!-- BLOG-POST-LIST:END -->
+
+### Latest tl;dr
+
+Quick summaries of things I've read.
+
+<!-- TLDR-LIST:START -->
+- [The Stranger](https://www.mizouzie.dev/tldr/the-stranger/) <sub>Mar 2016</sub>
+- [The Road](https://www.mizouzie.dev/tldr/the-road/) <sub>Apr 2010</sub>
+- [No Country for Old Men](https://www.mizouzie.dev/tldr/no-country-for-old-men/) <sub>Sep 2009</sub>
+<!-- TLDR-LIST:END -->
+
+The rest live at [mizouzie.dev](https://www.mizouzie.dev).
+
+<br />
+
+<p align="center">
+    <picture>
+        <source media="(prefers-color-scheme: light)" srcset="https://grs-mizouzie.vercel.app/api?username=MizouziE&count_private=true&include_all_commits=true&show_icons=true&show=prs_merged,prs_merged_percentage,reviews&hide=stars,issues&hide_title=true&hide_border=true&border_radius=10&icon_color=FF2D20&ring_color=FF2D20&bg_color=F4F2ED&text_color=18181B" />
+        <img src="https://grs-mizouzie.vercel.app/api?username=MizouziE&count_private=true&include_all_commits=true&show_icons=true&show=prs_merged,prs_merged_percentage,reviews&hide=stars,issues&hide_title=true&hide_border=true&border_radius=10&icon_color=FF2D20&ring_color=FF2D20&bg_color=242938&text_color=E6E6E6" alt="Sam Anglin's GitHub Stats" />
+    </picture>
 </p>

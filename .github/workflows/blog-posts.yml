@@ -1,0 +1,46 @@
+name: Latest posts
+
+on:
+  schedule:
+    - cron: '0 7 1 * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/blog-posts.yml']
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  update-readme:
+    name: Update post lists
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # commit the refreshed lists back to README.md
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Articles
+        uses: gautamkrishnar/blog-post-workflow@f177491c77670f150ab4e9b9890254d8eba4164b # 1.9.7
+        with:
+          feed_list: 'https://www.mizouzie.dev/articles/index.xml'
+          max_post_count: 3
+          template: '- [$title]($url) <sub>$date</sub>$newline'
+          date_format: 'UTC:mmm yyyy'
+          commit_message: 'Update latest articles'
+          enable_keepalive: false
+      - name: tl;dr
+        uses: gautamkrishnar/blog-post-workflow@f177491c77670f150ab4e9b9890254d8eba4164b # 1.9.7
+        with:
+          feed_list: 'https://www.mizouzie.dev/tldr/index.xml'
+          comment_tag_name: 'TLDR-LIST'
+          max_post_count: 3
+          template: '- [$title]($url) <sub>$date</sub>$newline'
+          date_format: 'UTC:mmm yyyy'
+          commit_message: 'Update latest tl;dr'
+          enable_keepalive: false
