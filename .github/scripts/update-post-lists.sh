@@ -4,75 +4,63 @@
 set -euo pipefail
 shopt -s inherit_errexit
 
+readme=README.md
 site='https://www.mizouzie.dev'
 count=3
-months=(Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec)
 
 fail() {
   echo "::error::$1"
   exit 1
 }
 
-# Sets $key (sortable) and $when (Mon YYYY) from an RFC 822 pubDate
-parse_date() {
-  local re='^[A-Z][a-z]{2}, ([0-9]{1,2}) ([A-Z][a-z]{2}) ([0-9]{4}) ([0-9]{2}:[0-9]{2}:[0-9]{2}) '
-  [[ $1 =~ $re ]] || return 1
-
-  local day=${BASH_REMATCH[1]} month=${BASH_REMATCH[2]} year=${BASH_REMATCH[3]} time=${BASH_REMATCH[4]} i
-  for i in "${!months[@]}"; do
-    if [[ ${months[i]} == "$month" ]]; then
-      printf -v key '%s%02d%02d%s' "$year" $((i + 1)) $((10#$day)) "$time"
-      when="$month $year"
-      return 0
-    fi
-  done
-
-  return 1
+# Titles can't carry brackets, angle brackets, backticks, emphasis markers, backslashes, control characters or URLs.
+# Inside [...] a backslash is just a character, so \[:cntrl:] below is a literal backslash then the class.
+check_title() {
+  local unsafe='[][<>`*_~\[:cntrl:]]'
+  [[ -n $1 && ${#1} -le 120 && $1 != *://* && ! $1 =~ $unsafe ]]
 }
 
-# Only plain titles and links to this site's own section get through
-check_post() {
-  local section=$1 title=$2 link=$3
-  local unsafe='[][<>`*_~\[:cntrl:]]'
-  local link_re='^https://www\.mizouzie\.dev/'"$section"'/[a-z0-9-]+/$'
-
-  [[ -n $title && ${#title} -le 120 && $title != *://* && ! $title =~ $unsafe ]] || return 1
+# Links must point at a post in this site's own section of the feed
+check_link() {
+  local section=$1 link=$2
+  local link_re="^${site//./\\.}/$section/[a-z0-9-]+/\$"
   [[ $link =~ $link_re ]]
 }
 
-# Sets $posts to the newest $count items of a feed as markdown list lines
+# Sets $posts to the newest $count items of a feed as markdown list lines.
+# jq parses the dates strictly and its errors are silenced, as they'd quote feed content into the log.
 list_posts() {
-  local section=$1 xml items keyed='' date title link n=0
+  local section=$1 xml items when title link n=0
   xml=$(curl --fail --silent --show-error --proto '=https' --max-time 20 --max-filesize 1000000 "$site/$section/index.xml") \
     || fail "Couldn't fetch the $section feed"
-  items=$(yq -p xml -o json '[.rss.channel.item] | flatten' <<<"$xml" \
-    | jq -r '.[] | select(type == "object") | [.pubDate, .title, .link] | @tsv') \
+  items=$(yq -p xml -o json '[.rss.channel.item] | flatten' <<<"$xml" 2>/dev/null \
+    | LC_ALL=C jq -r --argjson count "$count" '
+        [.[] | select(type == "object") | {date: (.pubDate | strptime("%a, %d %b %Y %H:%M:%S %z")), title, link}]
+        | sort_by(.date[0:6]) | reverse | .[:$count][]
+        | [(.date | strftime("%b %Y")), .title, .link] | @tsv
+      ' 2>/dev/null) \
     || fail "Couldn't parse the $section feed"
   [[ -n $items ]] || fail "No posts found in the $section feed"
 
-  while IFS=$'\t' read -r date title link; do
-    parse_date "$date" || fail "Unexpected date in the $section feed"
-    keyed+="$key"$'\t'"$when"$'\t'"$title"$'\t'"$link"$'\n'
-  done <<<"$items"
-
   posts=''
-  while IFS=$'\t' read -r _ when title link; do
-    ((n++ < count)) || break
-    check_post "$section" "$title" "$link" || fail "Unexpected title or link in the $section feed, item $n"
+  while IFS=$'\t' read -r when title link; do
+    ((++n))
+    check_title "$title" || fail "Unexpected title in the $section feed, item $n"
+    check_link "$section" "$link" || fail "Unexpected link in the $section feed, item $n"
     posts+="- [$title]($link) <sub>$when</sub>"$'\n'
-  done < <(sort -r <<<"${keyed%$'\n'}")
+  done <<<"$items"
 
   posts=${posts%$'\n'}
 }
 
 # Swaps everything between a pair of marker comments, refusing if the markers aren't there exactly once
 replace_block() {
-  local readme=$1 tag=$2 lines=$3 tmp
+  local tag=$1 lines=$2 tmp
   tmp=$(mktemp)
 
-  TAG=$tag LINES=$lines awk '
+  TAG=$tag POSTS=$lines awk '
     BEGIN { start = "<!-- " ENVIRON["TAG"] ":START -->"; end = "<!-- " ENVIRON["TAG"] ":END -->" }
-    $0 == start { print; print ENVIRON["LINES"]; inside = 1; starts++; next }
+    $0 == start { print; print ENVIRON["POSTS"]; inside = 1; starts++; next }
     $0 == end { inside = 0; ends++ }
     !inside { print }
     END { exit (starts == 1 && ends == 1) ? 0 : 1 }
@@ -83,15 +71,11 @@ replace_block() {
 }
 
 main() {
-  local readme=${1:-README.md}
-
   list_posts articles
-  replace_block "$readme" ARTICLES-LIST "$posts"
+  replace_block ARTICLES-LIST "$posts"
 
   list_posts tldr
-  replace_block "$readme" TLDR-LIST "$posts"
+  replace_block TLDR-LIST "$posts"
 }
 
-if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
-  main "$@"
-fi
+main
