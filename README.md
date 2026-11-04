@@ -10,8 +10,8 @@
 
 <p align="center">
     <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=laravel,bash,docker,redis,php,githubactions,git,linux,vscode&theme=light" />
-        <img src="https://skillicons.dev/icons?i=laravel,bash,docker,redis,php,githubactions,git,linux,vscode&theme=dark" alt="Laravel, Bash, Docker, Redis, PHP, GitHub Actions, Git, Linux, VS Code" />
+        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=laravel%2Cbash%2Cdocker%2Credis%2Cphp%2Cgithubactions%2Cgit%2Clinux%2Cvscode&theme=light" />
+        <img src="https://skillicons.dev/icons?i=laravel%2Cbash%2Cdocker%2Credis%2Cphp%2Cgithubactions%2Cgit%2Clinux%2Cvscode&theme=dark" alt="Laravel, Bash, Docker, Redis, PHP, GitHub Actions, Git, Linux, VS Code" />
     </picture>
 </p>
 
@@ -73,7 +73,7 @@ The rest live at [mizouzie.dev](https://www.mizouzie.dev).
 
 <p align="center">
     <picture>
-        <source media="(prefers-color-scheme: light)" srcset="https://grs-mizouzie.vercel.app/api?username=MizouziE&count_private=true&include_all_commits=true&show_icons=true&show=prs_merged,prs_merged_percentage,reviews&hide=stars,issues&hide_title=true&hide_border=true&border_radius=10&icon_color=FF2D20&ring_color=FF2D20&bg_color=F4F2ED&text_color=18181B" />
-        <img src="https://grs-mizouzie.vercel.app/api?username=MizouziE&count_private=true&include_all_commits=true&show_icons=true&show=prs_merged,prs_merged_percentage,reviews&hide=stars,issues&hide_title=true&hide_border=true&border_radius=10&icon_color=FF2D20&ring_color=FF2D20&bg_color=242938&text_color=E6E6E6" alt="Sam Anglin's GitHub Stats" />
+        <source media="(prefers-color-scheme: light)" srcset="https://grs-mizouzie.vercel.app/api?username=MizouziE&count_private=true&include_all_commits=true&show_icons=true&show=prs_merged%2Cprs_merged_percentage%2Creviews&hide=stars%2Cissues&hide_title=true&hide_border=true&border_radius=10&icon_color=FF2D20&ring_color=FF2D20&bg_color=F4F2ED&text_color=18181B" />
+        <img src="https://grs-mizouzie.vercel.app/api?username=MizouziE&count_private=true&include_all_commits=true&show_icons=true&show=prs_merged%2Cprs_merged_percentage%2Creviews&hide=stars%2Cissues&hide_title=true&hide_border=true&border_radius=10&icon_color=FF2D20&ring_color=FF2D20&bg_color=242938&text_color=E6E6E6" alt="Sam Anglin's GitHub Stats" />
     </picture>
 </p>
