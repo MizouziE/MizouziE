@@ -55,6 +55,7 @@ The ones that didn't make it are [in this article](https://www.mizouzie.dev/arti
 - [Starting is one thing, STOPPING is another](https://www.mizouzie.dev/articles/know-when-to-stop/) <sub>Apr 2022</sub>
 - [Why I'm glad I used QuickAdminPanel today](https://www.mizouzie.dev/articles/quickadminpanel/) <sub>Apr 2022</sub>
 - [How I just customised my featured link thumbnail](https://www.mizouzie.dev/articles/customised-featured-link-thumbnail/) <sub>Apr 2022</sub>
+
 <!-- BLOG-POST-LIST:END -->
 
 ### Latest tl;dr
@@ -65,6 +66,7 @@ Quick summaries of things I've read.
 - [The Stranger](https://www.mizouzie.dev/tldr/the-stranger/) <sub>Mar 2016</sub>
 - [The Road](https://www.mizouzie.dev/tldr/the-road/) <sub>Apr 2010</sub>
 - [No Country for Old Men](https://www.mizouzie.dev/tldr/no-country-for-old-men/) <sub>Sep 2009</sub>
+
 <!-- TLDR-LIST:END -->
 
 The rest live at [mizouzie.dev](https://www.mizouzie.dev).

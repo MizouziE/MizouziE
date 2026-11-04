@@ -31,8 +31,9 @@ jobs:
           feed_list: 'https://www.mizouzie.dev/articles/index.xml'
           max_post_count: 3
           template: '- [$title]($url) <sub>$date</sub>$newline'
+          tag_post_pre_newline: true
           date_format: 'UTC:mmm yyyy'
-          commit_message: 'Update latest articles'
+          skip_commit: true
           enable_keepalive: false
       - name: tl;dr
         uses: gautamkrishnar/blog-post-workflow@f177491c77670f150ab4e9b9890254d8eba4164b # 1.9.7
@@ -41,6 +42,27 @@ jobs:
           comment_tag_name: 'TLDR-LIST'
           max_post_count: 3
           template: '- [$title]($url) <sub>$date</sub>$newline'
+          tag_post_pre_newline: true
           date_format: 'UTC:mmm yyyy'
-          commit_message: 'Update latest tl;dr'
+          skip_commit: true
           enable_keepalive: false
+      - name: Commit and push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- README.md; then
+            echo 'Post lists already up to date'
+            exit 0
+          fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --message 'Update latest posts' -- README.md
+
+          # One-off auth for this push only, so the token never lands in .git/config or on a command line
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 --wrap=0)"
+          echo "::add-mask::$auth"
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0='http.https://github.com/.extraheader' \
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" \
+            git push origin "HEAD:$GITHUB_REF_NAME"
