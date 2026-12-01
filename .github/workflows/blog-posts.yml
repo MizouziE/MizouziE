@@ -2,7 +2,7 @@ name: Latest posts
 
 on:
   schedule:
-    - cron: '37 9 2 12 *'
+    - cron: '37 9 1,15 * *'
   push:
     branches: [main]
     paths: ['.github/workflows/blog-posts.yml', '.github/scripts/update-post-lists.sh']
