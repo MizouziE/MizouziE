@@ -53,9 +53,9 @@ The ones that didn't make it are [in this article](https://www.mizouzie.dev/arti
 ### Latest articles
 
 <!-- ARTICLES-LIST:START -->
+- [Optimise Your Hugo Site for AI Agents](https://www.mizouzie.dev/articles/optimise-your-hugo-site-for-ai-agents/) <sub>Nov 2026</sub>
+- [What's the Point of All the Static Analysis](https://www.mizouzie.dev/articles/whats-the-point-of-all-the-static-analysis/) <sub>Nov 2026</sub>
 - [Why Do My Pull Requests All Get Rejected?](https://www.mizouzie.dev/articles/why-do-my-pull-requests-all-get-rejected/) <sub>Aug 2026</sub>
-- [Laravel Live London 2026 Takeaways](https://www.mizouzie.dev/articles/laravel-live-london-2026-takeaways/) <sub>Jun 2026</sub>
-- [A Reply from the Machine](https://www.mizouzie.dev/articles/a-reply-from-the-machine/) <sub>Mar 2026</sub>
 <!-- ARTICLES-LIST:END -->
 
 ### Latest tl;dr
@@ -63,9 +63,9 @@ The ones that didn't make it are [in this article](https://www.mizouzie.dev/arti
 Quick summaries of things I've read.
 
 <!-- TLDR-LIST:START -->
+- [The Death of Ivan Ilyich](https://www.mizouzie.dev/tldr/the-death-of-ivan-ilyich/) <sub>Nov 2026</sub>
+- [The Trial](https://www.mizouzie.dev/tldr/the-trial/) <sub>Nov 2026</sub>
 - [The Prince](https://www.mizouzie.dev/tldr/the-prince/) <sub>Oct 2026</sub>
-- [The Checklist Manifesto](https://www.mizouzie.dev/tldr/the-checklist-manifesto/) <sub>Mar 2026</sub>
-- [The Myth of Sisyphus](https://www.mizouzie.dev/tldr/the-myth-of-sisyphus/) <sub>Feb 2026</sub>
 <!-- TLDR-LIST:END -->
 
 The rest live at [mizouzie.dev](https://www.mizouzie.dev).
